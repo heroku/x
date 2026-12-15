@@ -76,6 +76,8 @@ var (
 	}
 
 	// ModernCiphers provides the highest level of security for modern devices.
+	// It is limited to forward-secret AEAD suites; CBC suites are excluded
+	// because Go lists them in tls.InsecureCipherSuites.
 	ModernCiphers = []uint16{
 		tls.TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305,  // 0xcca9
 		tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305,    // 0xcca8
@@ -83,8 +85,6 @@ var (
 		tls.TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,   // 0xc02f
 		tls.TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384, // 0xc02c
 		tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,   // 0xc030
-		tls.TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256, // 0xc023
-		tls.TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256,   // 0xc027
 	}
 
 	// SFCiphers provides the ciphers allowed by and ordered according to SFSS-151.
